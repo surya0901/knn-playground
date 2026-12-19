@@ -1,5 +1,7 @@
 # KNN playground
 
+**[Live demo](https://surya0901.github.io/knn-playground/)**
+
 A k-nearest neighbours classifier you can poke at. Drop points on a plane, and the background shades in with what the model would predict everywhere. Change k, the distance metric or the voting rule and watch the boundary move.
 
 ![Three clusters with shaded decision regions](docs/blobs.png)
