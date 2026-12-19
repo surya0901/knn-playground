@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KNN playground</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23e3a43c'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>k-nearest neighbours</h1>
+      <p>Click to drop points. The shading shows what the classifier would predict at every spot on the plane.</p>
+    </header>
+
+    <main>
+      <div class="stage">
+        <canvas id="plane" width="720" height="540" aria-label="Scatter plot with decision regions"></canvas>
+        <p id="readout" class="readout">Hover over the plane to see which neighbours vote.</p>
+      </div>
+
+      <aside class="panel">
+        <fieldset>
+          <legend>Draw with</legend>
+          <div id="classes" class="classes" role="radiogroup"></div>
+          <p class="hint">Shift + click removes the nearest point.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Model</legend>
+          <label class="row" for="k">
+            <span>k</span>
+            <output id="k-out">5</output>
+          </label>
+          <input id="k" type="range" min="1" max="25" step="1" value="5" />
+
+          <label class="row" for="metric"><span>Distance</span></label>
+          <select id="metric">
+            <option value="euclidean">Euclidean</option>
+            <option value="manhattan">Manhattan</option>
+          </select>
+
+          <label class="check"><input id="weighted" type="checkbox" /> Weight votes by 1 / distance</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Leave-one-out accuracy</legend>
+          <p class="big"><span id="accuracy">–</span></p>
+          <canvas id="sweep" width="264" height="90" aria-label="Accuracy for each value of k"></canvas>
+          <p class="hint">Accuracy at each odd k. The lit bar is the current k.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Data</legend>
+          <div class="buttons">
+            <button type="button" data-preset="blobs">Blobs</button>
+            <button type="button" data-preset="moons">Moons</button>
+            <button type="button" data-preset="rings">Rings</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+          <p class="hint"><span id="count">0</span> points</p>
+        </fieldset>
+      </aside>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
